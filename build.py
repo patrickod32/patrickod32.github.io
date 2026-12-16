@@ -47,7 +47,9 @@ def render(slug,title,desc,content,kind='ProfilePage',published=None,source=None
 <script type="application/ld+json">{data}</script>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
 <body><header><a class="logo" href="index.html" aria-label="Patrick O’Donnell home"><img width="39" height="39" src="mark.svg" alt=""></a><nav><a href="{link}#writing">Writing</a><a href="{link}#research">Research</a><a href="{link}#about">About</a><button id="mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg></button></nav></header>
-<main>{content}</main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer></body></html>'''
+<main>{content}</main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}}'></script>
+</body></html>'''
     (root/(slug+'.html')).write_text(page)
 (root/'markdown').mkdir(exist_ok=True)
 def plain(slug,title,desc,body):
