@@ -34,8 +34,9 @@ def render(slug,title,desc,content,kind='ProfilePage',published=None,source=None
     desc=e(desc)
     typ='website' if home else 'article'
     alternate='' if home else f'<link rel="alternate" type="text/markdown" href="{base}markdown/{slug}.md">'
+    verification='<meta name="google-site-verification" content="4bddDwLI67MOTI1xbju8bpLtYBWMtCNzGMRa2L_HMjs" />' if home else ''
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading}</title>
+<title>{heading}</title>{verification}
 <meta name="description" content="{desc}"><meta name="author" content="{author}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="Patrick O’Donnell · Writing" href="{base}feed.xml">{alternate}
