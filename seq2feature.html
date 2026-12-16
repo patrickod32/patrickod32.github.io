@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seq2feature · Patrick O’Donnell</title>
+<meta name="description" content="A 5.3 MB probe predicts which sparse autoencoder features fire in Gemma 2 9B, using only text as input."><meta name="author" content="Patrick O’Donnell">
+<link rel="canonical" href="https://patrickodonnell.ie/seq2feature.html">
+<link rel="alternate" type="application/rss+xml" title="Patrick O’Donnell · Writing" href="https://patrickodonnell.ie/feed.xml"><link rel="alternate" type="text/markdown" href="https://patrickodonnell.ie/markdown/seq2feature.md">
+<meta property="og:type" content="article"><meta property="og:url" content="https://patrickodonnell.ie/seq2feature.html">
+<meta property="og:title" content="seq2feature · Patrick O’Donnell"><meta property="og:description" content="A 5.3 MB probe predicts which sparse autoencoder features fire in Gemma 2 9B, using only text as input.">
+<meta property="og:image" content="https://patrickodonnell.ie/cards/seq2feature.png"><meta property="og:image:alt" content="seq2feature · Patrick O’Donnell">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@patrick0d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://patrickodonnell.ie/seq2feature.html", "name": "seq2feature", "description": "A 5.3 MB probe predicts which sparse autoencoder features fire in Gemma 2 9B, using only text as input.", "image": "https://patrickodonnell.ie/cards/seq2feature.png", "headline": "seq2feature", "author": {"@type": "Person", "@id": "https://patrickodonnell.ie/#patrick", "name": "Patrick O’Donnell", "url": "https://patrickodonnell.ie/", "sameAs": ["https://github.com/patrickod32", "https://www.lesswrong.com/users/patrick0d", "https://x.com/patrick0d"], "knowsAbout": ["Mechanistic interpretability", "AI control", "AI alignment"]}, "mainEntityOfPage": "https://patrickodonnell.ie/seq2feature.html"}</script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body><header><a class="logo" href="index.html" aria-label="Patrick O’Donnell home"><img width="39" height="39" src="mark.svg" alt=""></a><nav><a href="index.html#writing">Writing</a><a href="index.html#research">Research</a><a href="index.html#about">About</a><button id="mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg></button></nav></header>
+<main><article><a href="index.html#research">← Research</a><h1>seq2feature</h1>
+    <div class="by"><a href="index.html#about">Patrick O’Donnell</a> · <a href="markdown/seq2feature.md">Markdown</a></div>
+    <p class="summary">A 5.3 MB probe predicts which sparse autoencoder features fire in Gemma 2 9B, using only text as input.</p><h2 id="can-we-predict-internal-features-from-text">Can we predict internal features from text?</h2>
+<p>A sparse autoencoder (SAE) reads a model’s activations. Could a small model predict the features it would find, even when you only have the text?</p>
+<h2 id="method">Method</h2>
+<p>I trained a probe on 2,000 selected features from a GemmaScope SAE at layer 20 of Gemma 2 9B. The probe learns from the teacher’s feature scores during training. The quantized version runs on a CPU and takes just the text at inference time.</p>
+<h2 id="results">Results</h2>
+<p>On held-out documents, <strong>95.6% of the probe’s five highest-ranked predictions</strong> were features that fired in the teacher. A bag-of-words baseline scored 84% on the same measure.</p>
+<p>A second test asks whether the probe can distinguish spans where a given feature fires from spans where it stays inactive. The probe achieved a per-concept AUC of 0.90, compared with 0.75 for the bag-of-words baseline.</p>
+<h2 id="limits">Limits</h2>
+<p>The teacher can activate many features on one span. High precision among five predictions tells us little about the features the probe missed. The probe can only predict features selected for training, and the teacher itself is an imperfect measure of the concepts we care about.</p>
+<p><a href="https://github.com/patrickod32/seq2feature">Code, trained probe and experiments</a> · <a href="https://github.com/patrickod32/seq2feature/blob/HEAD/LEADERBOARD.md">Leaderboard</a></p>
+<hr><div class="label">Related article</div><a href="competitive-ai-safety.html">Competitive AI Safety is the loss function to make sure AI goes well →</a></article></main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer></body></html>

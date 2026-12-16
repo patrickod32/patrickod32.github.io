@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed Writes · Patrick O’Donnell</title>
+<meta name="description" content="A method for measuring how RMSNorm scales the contributions of individual attention heads and neurons to a transformer’s residual stream."><meta name="author" content="Patrick O’Donnell">
+<link rel="canonical" href="https://patrickodonnell.ie/landed-writes.html">
+<link rel="alternate" type="application/rss+xml" title="Patrick O’Donnell · Writing" href="https://patrickodonnell.ie/feed.xml"><link rel="alternate" type="text/markdown" href="https://patrickodonnell.ie/markdown/landed-writes.md">
+<meta property="og:type" content="article"><meta property="og:url" content="https://patrickodonnell.ie/landed-writes.html">
+<meta property="og:title" content="Landed Writes · Patrick O’Donnell"><meta property="og:description" content="A method for measuring how RMSNorm scales the contributions of individual attention heads and neurons to a transformer’s residual stream.">
+<meta property="og:image" content="https://patrickodonnell.ie/cards/landed-writes.png"><meta property="og:image:alt" content="Landed Writes · Patrick O’Donnell">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@patrick0d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://patrickodonnell.ie/landed-writes.html", "name": "Landed Writes", "description": "A method for measuring how RMSNorm scales the contributions of individual attention heads and neurons to a transformer’s residual stream.", "image": "https://patrickodonnell.ie/cards/landed-writes.png", "headline": "Landed Writes", "author": {"@type": "Person", "@id": "https://patrickodonnell.ie/#patrick", "name": "Patrick O’Donnell", "url": "https://patrickodonnell.ie/", "sameAs": ["https://github.com/patrickod32", "https://www.lesswrong.com/users/patrick0d", "https://x.com/patrick0d"], "knowsAbout": ["Mechanistic interpretability", "AI control", "AI alignment"]}, "mainEntityOfPage": "https://patrickodonnell.ie/landed-writes.html"}</script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body><header><a class="logo" href="index.html" aria-label="Patrick O’Donnell home"><img width="39" height="39" src="mark.svg" alt=""></a><nav><a href="index.html#writing">Writing</a><a href="index.html#research">Research</a><a href="index.html#about">About</a><button id="mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg></button></nav></header>
+<main><article><a href="index.html#research">← Research</a><h1>Landed Writes</h1>
+    <div class="by"><a href="index.html#about">Patrick O’Donnell</a> · <a href="markdown/landed-writes.md">Markdown</a></div>
+    <p class="summary">A method for measuring how RMSNorm scales the contributions of individual attention heads and neurons to a transformer’s residual stream.</p><h2 id="what-happens-to-a-write-after-normalization">What happens to a write after normalization?</h2>
+<p>Two neurons can write the same value into the residual stream at different points in a transformer, yet the next components may read those contributions at very different scales.</p>
+<h2 id="method">Method</h2>
+<p>For a particular token, take the value a component writes to coordinate <em>i</em>. Divide it by the RMSNorm denominator for the full residual vector, then multiply by the learned gain for that coordinate.</p>
+<pre><code>landed_i = write_i × gain_i / rms</code></pre>
+<p>Every contribution to the same coordinate at that read shares the same scaling factor. That makes it possible to separate the observed normalized value into contributions from individual writers.</p>
+<h2 id="results">Results</h2>
+<p>In the Mistral 7B measurements described in the article, early-layer writes could be amplified by a factor of 176. At that scale, a write of 0.001 contributes 0.176 after normalization. The accompanying notebooks also examine scaling in Llama 3.1 8B and Llama 3.2 1B.</p>
+<h2 id="limits">Limits</h2>
+<p>This calculation describes a particular forward pass. Removing a neuron can change the normalization factor and the downstream computation. To test what would happen without that neuron, we need a separate intervention.</p>
+<p><a href="https://github.com/patrickod32/landed_writes/blob/HEAD/Logit%20Attribution%20Through%20Landed%20Writes%20To%20The%20Residual.pdf">Read the paper</a> · <a href="https://github.com/patrickod32/landed_writes">Experiment notebooks</a></p>
+<hr><div class="label">Related article</div><a href="measuring-impact-landed-writes.html">The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent. →</a></article></main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer></body></html>

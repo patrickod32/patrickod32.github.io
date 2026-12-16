@@ -50,3 +50,7 @@ figure{width:24%;top:3px}h1{font-size:8.5vw}.intro p{max-width:none}p{font-size:
 .row span{grid-column:1;font-size:20px}time{font-size:12px}b{grid-column:2;grid-row:2}
 h2{font-size:29px;margin-bottom:15px}article h1{font-size:36px}article{font-size:18px}
 }
+article .summary{border-left:2px solid var(--blue);padding:0 0 0 20px;margin:0 0 40px;font-size:1.06em;line-height:1.5}
+.links{flex-wrap:wrap;row-gap:8px}
+footer{gap:10px}
+@media(max-width:420px){footer{font-size:12px}}

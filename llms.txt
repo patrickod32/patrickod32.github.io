@@ -1,0 +1,21 @@
+# Patrick O’Donnell
+
+> Independent AI safety research by Patrick O’Donnell on mechanistic interpretability, AI control and alignment. Read articles, experiments and code.
+
+## Writing
+
+- [Theory of Change: Y Combinator for AI Safety](https://patrickodonnell.ie/y-combinator-for-ai-safety.html) — Could a startup accelerator model help AI safety funders find promising teams? I propose open applications, small seed grants and a shared review process. [Markdown](https://patrickodonnell.ie/markdown/y-combinator-for-ai-safety.md)
+
+- [Don’t Waste a Good Swarm Attack and the Colluder’s Dilemma](https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html) — Recruiting more agents can make collusion more effective and easier to detect. I propose testing whether copies of agents can report what they witnessed. [Markdown](https://patrickodonnell.ie/markdown/swarm-attacks-and-the-colluders-dilemma.md)
+
+- [The End of the Digital Age Mirrors its Beginning](https://patrickodonnell.ie/the-end-of-the-digital-age.html) — Computing began with people designing logical circuits. What would it take to read the circuits that neural networks learn for themselves? [Markdown](https://patrickodonnell.ie/markdown/the-end-of-the-digital-age.md)
+
+- [Competitive AI Safety is the loss function to make sure AI goes well](https://patrickodonnell.ie/competitive-ai-safety.html) — How could competitions advance AI safety? I test this idea by training a 5.3 MB probe to predict sparse autoencoder features from text. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety.md)
+
+- [The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.](https://patrickodonnell.ie/measuring-impact-landed-writes.html) — How much does a neuron contribute after RMSNorm? Landed Writes tracks how normalization changes the scale of each contribution to the residual stream. [Markdown](https://patrickodonnell.ie/markdown/measuring-impact-landed-writes.md)
+
+## Research
+
+- [seq2feature](https://patrickodonnell.ie/seq2feature.html) — A 5.3 MB probe predicts which sparse autoencoder features fire in Gemma 2 9B, using only text as input. [Markdown](https://patrickodonnell.ie/markdown/seq2feature.md)
+
+- [Landed Writes](https://patrickodonnell.ie/landed-writes.html) — A method for measuring how RMSNorm scales the contributions of individual attention heads and neurons to a transformer’s residual stream. [Markdown](https://patrickodonnell.ie/markdown/landed-writes.md)
