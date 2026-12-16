@@ -63,6 +63,28 @@
 <li id="fn3" role="doc-endnote"><p>Models can have differing levels of alignment and likelihood of reward hacking or scheming. <a href="https://arxiv.org/abs/2604.00788">This is an active research area</a> and the alignment of a single model of course impacts its potential to cheat or report cheaters within a Swarm.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
-<hr><div class="by"><a href="https://www.lesswrong.com/posts/oLHdtvYSrvDpWREo4/don-t-waste-a-good-swarm-attack-and-the-colluder-s-dilemma">Discuss on LessWrong ↗</a> · <a href="markdown/swarm-attacks-and-the-colluders-dilemma.md">Markdown</a></div></article></main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}'></script>
+<hr><div class="by"><a href="https://www.lesswrong.com/posts/oLHdtvYSrvDpWREo4/don-t-waste-a-good-swarm-attack-and-the-colluder-s-dilemma">Discuss on LessWrong ↗</a> · <a href="markdown/swarm-attacks-and-the-colluders-dilemma.md">Markdown</a></div></article></main><footer>© Patrick O’Donnell <a href="analytics/">Privacy</a><a href="#">Back to top ↑</a></footer>
+<script>(() => {
+  if (location.origin !== 'https://patrickodonnell.ie') return;
+  if (new URLSearchParams(location.search).get('monitor') === 'dot') {
+    // Keep monitoring separate even when following an internal page link.
+    for (const link of document.links) {
+      const url = new URL(link.href);
+      if (url.origin === location.origin && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
+        url.searchParams.set('monitor','dot');
+        link.href = url.href;
+      }
+    }
+    return;
+  }
+  try {
+    if (localStorage.getItem('pod.analytics.disabled') === '1') return;
+  } catch { return; }
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}');
+  document.body.appendChild(beacon);
+})();
+</script>
 </body></html>

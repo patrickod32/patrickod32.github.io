@@ -12,6 +12,8 @@ author='Patrick O’Donnell'
 bio='Independent AI safety research by Patrick O’Donnell on mechanistic interpretability, AI control and alignment. Read articles, experiments and code.'
 person={'@type':'Person','@id':base+'#patrick','name':author,'url':base,'sameAs':['https://github.com/patrickod32','https://www.lesswrong.com/users/patrick0d','https://x.com/patrick0d'],'knowsAbout':['Mechanistic interpretability','AI control','AI alignment']}
 urls=[]
+monitor=[]
+analytics=(root/'analytics/load.js').read_text()
 def markdown(text):
     return subprocess.check_output(['pandoc','-f','gfm-raw_html','-t','html5','--mathml'],input=text,text=True)
 
@@ -20,6 +22,7 @@ def render(slug,title,desc,content,kind='ProfilePage',published=None,source=None
     link='' if home else 'index.html'
     url=base+('' if home else slug+'.html')
     urls.append(url)
+    monitor.append(dict(title=title,url=url,check=url+'?monitor=dot'))
     preview='cards/'+slug+'.png'
     card(root/preview,title,'AI safety research' if home else 'Writing' if published else 'Research')
     schema={'@context':'https://schema.org','@type':kind,'url':url,'name':title,'description':desc,'image':base+preview}
@@ -47,8 +50,8 @@ def render(slug,title,desc,content,kind='ProfilePage',published=None,source=None
 <script type="application/ld+json">{data}</script>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
 <body><header><a class="logo" href="index.html" aria-label="Patrick O’Donnell home"><img width="39" height="39" src="mark.svg" alt=""></a><nav><a href="{link}#writing">Writing</a><a href="{link}#research">Research</a><a href="{link}#about">About</a><button id="mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg></button></nav></header>
-<main>{content}</main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}}'></script>
+<main>{content}</main><footer>© Patrick O’Donnell <a href="analytics/">Privacy</a><a href="#">Back to top ↑</a></footer>
+<script>{analytics}</script>
 </body></html>'''
     (root/(slug+'.html')).write_text(page)
 (root/'markdown').mkdir(exist_ok=True)
@@ -117,3 +120,9 @@ for url in sorted(urls):
 ET.ElementTree(sitemap).write(root/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 (root/'llms.txt').write_text('\n\n'.join(index)+'\n')
 (root/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
+
+import hashlib
+for item in monitor:
+    path=item['url'][len(base):] or 'index.html'
+    item['sha256']=hashlib.sha256((root/path).read_bytes()).hexdigest()
+(root/'monitor.json').write_text(json.dumps({'site':base,'pages':monitor},indent=2,ensure_ascii=False)+'\n')

@@ -23,6 +23,28 @@
 <h2 id="limits">Limits</h2>
 <p>This calculation describes a particular forward pass. Removing a neuron can change the normalization factor and the downstream computation. To test what would happen without that neuron, we need a separate intervention.</p>
 <p><a href="https://github.com/patrickod32/landed_writes/blob/HEAD/Logit%20Attribution%20Through%20Landed%20Writes%20To%20The%20Residual.pdf">Read the paper</a> · <a href="https://github.com/patrickod32/landed_writes">Experiment notebooks</a></p>
-<hr><div class="label">Related article</div><a href="measuring-impact-landed-writes.html">The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent. →</a></article></main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}'></script>
+<hr><div class="label">Related article</div><a href="measuring-impact-landed-writes.html">The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent. →</a></article></main><footer>© Patrick O’Donnell <a href="analytics/">Privacy</a><a href="#">Back to top ↑</a></footer>
+<script>(() => {
+  if (location.origin !== 'https://patrickodonnell.ie') return;
+  if (new URLSearchParams(location.search).get('monitor') === 'dot') {
+    // Keep monitoring separate even when following an internal page link.
+    for (const link of document.links) {
+      const url = new URL(link.href);
+      if (url.origin === location.origin && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
+        url.searchParams.set('monitor','dot');
+        link.href = url.href;
+      }
+    }
+    return;
+  }
+  try {
+    if (localStorage.getItem('pod.analytics.disabled') === '1') return;
+  } catch { return; }
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}');
+  document.body.appendChild(beacon);
+})();
+</script>
 </body></html>

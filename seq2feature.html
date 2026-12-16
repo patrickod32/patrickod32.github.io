@@ -22,6 +22,28 @@
 <h2 id="limits">Limits</h2>
 <p>The teacher can activate many features on one span. High precision among five predictions tells us little about the features the probe missed. The probe can only predict features selected for training, and the teacher itself is an imperfect measure of the concepts we care about.</p>
 <p><a href="https://github.com/patrickod32/seq2feature">Code, trained probe and experiments</a> · <a href="https://github.com/patrickod32/seq2feature/blob/HEAD/LEADERBOARD.md">Leaderboard</a></p>
-<hr><div class="label">Related article</div><a href="competitive-ai-safety.html">Competitive AI Safety is the loss function to make sure AI goes well →</a></article></main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}'></script>
+<hr><div class="label">Related article</div><a href="competitive-ai-safety.html">Competitive AI Safety is the loss function to make sure AI goes well →</a></article></main><footer>© Patrick O’Donnell <a href="analytics/">Privacy</a><a href="#">Back to top ↑</a></footer>
+<script>(() => {
+  if (location.origin !== 'https://patrickodonnell.ie') return;
+  if (new URLSearchParams(location.search).get('monitor') === 'dot') {
+    // Keep monitoring separate even when following an internal page link.
+    for (const link of document.links) {
+      const url = new URL(link.href);
+      if (url.origin === location.origin && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
+        url.searchParams.set('monitor','dot');
+        link.href = url.href;
+      }
+    }
+    return;
+  }
+  try {
+    if (localStorage.getItem('pod.analytics.disabled') === '1') return;
+  } catch { return; }
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}');
+  document.body.appendChild(beacon);
+})();
+</script>
 </body></html>

@@ -169,6 +169,28 @@ Layer 2, Coord 1483:
   Skip conn:      +0.0001  →  scales by 176×  →  lands: +0.018
   --------------------------------------------------------
   Total landed:   +0.194 (vs pre-norm total of +0.0011)</code></pre>
-<hr><div class="by"><a href="https://www.lesswrong.com/posts/3KTgeXBfhvRKfL5kf/the-ai-safety-puzzle-everyone-avoids-how-to-measure-impact">Discuss on LessWrong ↗</a> · <a href="markdown/measuring-impact-landed-writes.md">Markdown</a></div></article></main><footer>© Patrick O’Donnell <a href="feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}'></script>
+<hr><div class="by"><a href="https://www.lesswrong.com/posts/3KTgeXBfhvRKfL5kf/the-ai-safety-puzzle-everyone-avoids-how-to-measure-impact">Discuss on LessWrong ↗</a> · <a href="markdown/measuring-impact-landed-writes.md">Markdown</a></div></article></main><footer>© Patrick O’Donnell <a href="analytics/">Privacy</a><a href="#">Back to top ↑</a></footer>
+<script>(() => {
+  if (location.origin !== 'https://patrickodonnell.ie') return;
+  if (new URLSearchParams(location.search).get('monitor') === 'dot') {
+    // Keep monitoring separate even when following an internal page link.
+    for (const link of document.links) {
+      const url = new URL(link.href);
+      if (url.origin === location.origin && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
+        url.searchParams.set('monitor','dot');
+        link.href = url.href;
+      }
+    }
+    return;
+  }
+  try {
+    if (localStorage.getItem('pod.analytics.disabled') === '1') return;
+  } catch { return; }
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token": "32f2c247e2ad40bfa21cbd0a32835f80"}');
+  document.body.appendChild(beacon);
+})();
+</script>
 </body></html>

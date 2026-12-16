@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Analytics preferences · Patrick O’Donnell</title>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<style>#toggle{font:inherit;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:5px}#status{font-weight:bold}</style>
+</head><body><main><article>
+<a href="../">← Patrick O’Donnell</a>
+<h1>Analytics preferences</h1>
+<p>This blog uses <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a> to measure visits, referring sites and page performance. This settings page never loads the analytics script.</p>
+<p id="status" role="status">Checking this browser’s preference…</p>
+<button id="toggle" hidden style="display:none"></button>
+<noscript>JavaScript is disabled. Analytics cannot run.</noscript>
+<p>Your choice applies to future page loads on this browser and device. Clearing site data resets the preference. Hosting and network logs are separate.</p>
+</article></main>
+<script>
+const toggle=document.getElementById('toggle'), statusText=document.getElementById('status');
+function preference(change) {
+  try {
+    const key='pod.analytics.disabled';
+    if(change) {
+      if(localStorage.getItem(key)==='1')localStorage.removeItem(key);
+      else localStorage.setItem(key,'1');
+    }
+    const off=localStorage.getItem(key)==='1';
+    statusText.textContent=off?'Analytics are off in this browser.':'Analytics are allowed in this browser.';
+    toggle.textContent=off?'Allow analytics':'Exclude this browser';
+    toggle.hidden=false;
+    toggle.style.display='block';
+  } catch {
+    statusText.textContent='Browser storage is unavailable. Analytics are skipped while storage is blocked.';
+    toggle.style.display='none';
+  }
+}
+preference(false);
+toggle.onclick=()=>preference(true);
+</script></body></html>

@@ -1,0 +1,53 @@
+{
+  "site": "https://patrickodonnell.ie/",
+  "pages": [
+    {
+      "title": "Theory of Change: Y Combinator for AI Safety",
+      "url": "https://patrickodonnell.ie/y-combinator-for-ai-safety.html",
+      "check": "https://patrickodonnell.ie/y-combinator-for-ai-safety.html?monitor=dot",
+      "sha256": "5c980d7b88da848ee2d8d6527a5e5e1aee4fa1ea77000ad27a62ce05c3039cad"
+    },
+    {
+      "title": "Don’t Waste a Good Swarm Attack and the Colluder’s Dilemma",
+      "url": "https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html",
+      "check": "https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html?monitor=dot",
+      "sha256": "772d74aa717dd6e562f4b6a1396b503c2eb74c4eccc9f7f9b77e5a97a45bca46"
+    },
+    {
+      "title": "The End of the Digital Age Mirrors its Beginning",
+      "url": "https://patrickodonnell.ie/the-end-of-the-digital-age.html",
+      "check": "https://patrickodonnell.ie/the-end-of-the-digital-age.html?monitor=dot",
+      "sha256": "8431cb5be9787612b2e1078ef84f78cbcf59eae6cdd197c7a5d3a20fa543c4b3"
+    },
+    {
+      "title": "Competitive AI Safety is the loss function to make sure AI goes well",
+      "url": "https://patrickodonnell.ie/competitive-ai-safety.html",
+      "check": "https://patrickodonnell.ie/competitive-ai-safety.html?monitor=dot",
+      "sha256": "05aeab0ffc1424eb64130e3c7c00e5aef23ad561b1990ba1213508e3bf32f8d1"
+    },
+    {
+      "title": "The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.",
+      "url": "https://patrickodonnell.ie/measuring-impact-landed-writes.html",
+      "check": "https://patrickodonnell.ie/measuring-impact-landed-writes.html?monitor=dot",
+      "sha256": "a39d1deb66878e8a058743262970dfd28202cd8fa05c1dc634bc0b022df70996"
+    },
+    {
+      "title": "seq2feature",
+      "url": "https://patrickodonnell.ie/seq2feature.html",
+      "check": "https://patrickodonnell.ie/seq2feature.html?monitor=dot",
+      "sha256": "729dc05bb06853a2de19b61afa4c31593878b183b9f74afb79887107a5134ed7"
+    },
+    {
+      "title": "Landed Writes",
+      "url": "https://patrickodonnell.ie/landed-writes.html",
+      "check": "https://patrickodonnell.ie/landed-writes.html?monitor=dot",
+      "sha256": "fd4adcb26a345a99db6c3ab700a1d1649a0bce477906aee73893e57bf59347de"
+    },
+    {
+      "title": "AI safety research",
+      "url": "https://patrickodonnell.ie/",
+      "check": "https://patrickodonnell.ie/?monitor=dot",
+      "sha256": "71205f62a07fd497047d181fc92fad1dbf26f2ec7676f94973913952b7257342"
+    }
+  ]
+}
