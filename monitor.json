@@ -20,10 +20,22 @@
       "sha256": "8431cb5be9787612b2e1078ef84f78cbcf59eae6cdd197c7a5d3a20fa543c4b3"
     },
     {
-      "title": "Competitive AI Safety is the loss function to make sure AI goes well",
+      "title": "Competitive AI safety",
       "url": "https://patrickodonnell.ie/competitive-ai-safety.html",
       "check": "https://patrickodonnell.ie/competitive-ai-safety.html?monitor=dot",
-      "sha256": "05aeab0ffc1424eb64130e3c7c00e5aef23ad561b1990ba1213508e3bf32f8d1"
+      "sha256": "5c7cb04277859a32eb8c950e62ae5fa7b6dc1a753ff6df07f670f577b295c9c6"
+    },
+    {
+      "title": "Technical walkthrough of seq2feature - BlueDot AI Safety project submission",
+      "url": "https://patrickodonnell.ie/competitive-ai-safety-part-2.html",
+      "check": "https://patrickodonnell.ie/competitive-ai-safety-part-2.html?monitor=dot",
+      "sha256": "1d321dd4f17cc1b860ef65da72475b3adcbeeff78d4f3285e24f94c4fd3c138f"
+    },
+    {
+      "title": "Local AI agents for safety research",
+      "url": "https://patrickodonnell.ie/competitive-ai-safety-part-3.html",
+      "check": "https://patrickodonnell.ie/competitive-ai-safety-part-3.html?monitor=dot",
+      "sha256": "d5fd42b802a884e9e803496c10530433e1f88bad9263e380a4d7c1e77eff974c"
     },
     {
       "title": "The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.",
@@ -35,7 +47,7 @@
       "title": "seq2feature",
       "url": "https://patrickodonnell.ie/seq2feature.html",
       "check": "https://patrickodonnell.ie/seq2feature.html?monitor=dot",
-      "sha256": "729dc05bb06853a2de19b61afa4c31593878b183b9f74afb79887107a5134ed7"
+      "sha256": "612a88e4f691ff121374dd1cbf36b5bfe512da72e3350f123a9c8bc6c69aca91"
     },
     {
       "title": "Landed Writes",
@@ -47,7 +59,7 @@
       "title": "AI safety research",
       "url": "https://patrickodonnell.ie/",
       "check": "https://patrickodonnell.ie/?monitor=dot",
-      "sha256": "71205f62a07fd497047d181fc92fad1dbf26f2ec7676f94973913952b7257342"
+      "sha256": "be7fe2acade358064883c14b9b8ff8c62c7e0b7b31149f572b0369840531d9fe"
     }
   ]
 }

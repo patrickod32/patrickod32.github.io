@@ -10,7 +10,11 @@
 
 - [The End of the Digital Age Mirrors its Beginning](https://patrickodonnell.ie/the-end-of-the-digital-age.html) — Computing began with people designing logical circuits. What would it take to read the circuits that neural networks learn for themselves? [Markdown](https://patrickodonnell.ie/markdown/the-end-of-the-digital-age.md)
 
-- [Competitive AI Safety is the loss function to make sure AI goes well](https://patrickodonnell.ie/competitive-ai-safety.html) — How could competitions advance AI safety? I test this idea by training a 5.3 MB probe to predict sparse autoencoder features from text. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety.md)
+- [Competitive AI safety](https://patrickodonnell.ie/competitive-ai-safety.html) — How could a shared target help AI safety researchers build on each other’s work? I draw lessons from the Parameter Golf challenge. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety.md)
+
+- [Technical walkthrough of seq2feature - BlueDot AI Safety project submission](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) — I trained a 5.3 MB text-only probe to predict Gemma 2 9B sparse autoencoder features. Here’s how I scored, compressed and tested it. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety-part-2.md)
+
+- [Local AI agents for safety research](https://patrickodonnell.ie/competitive-ai-safety-part-3.html) — I used Claude Code to write training code and analyse results. I explore a third role for local agents in monitoring other agents’ actions. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety-part-3.md)
 
 - [The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.](https://patrickodonnell.ie/measuring-impact-landed-writes.html) — How much does a neuron contribute after RMSNorm? Landed Writes tracks how normalization changes the scale of each contribution to the residual stream. [Markdown](https://patrickodonnell.ie/markdown/measuring-impact-landed-writes.md)
 
