@@ -1,12 +1,10 @@
-# Technical walkthrough of seq2feature - BlueDot AI Safety project submission
+# seq2feature: Compressing an SAE into a 5.3 MB Probe
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/competitive-ai-safety-part-2.html)
 
-I trained a 5.3 MB text-only probe to predict Gemma 2 9B sparse autoencoder features. Here’s how I scored, compressed and tested it.
-
 2026-07-16 · [Original on LessWrong](https://www.lesswrong.com/posts/PagGF8roBJmjLunsX/competitive-ai-safety-is-the-loss-function-to-make-sure-ai)
 
-Competitive AI Safety · [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) · [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) · [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
+This is Part 2 of a three-part series I wrote for my BlueDot Impact Project Sprint submission. Read [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) and [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html).
 
 This section is a technical outline of the research and development process for my BlueDot project submission. Common AI training expressions and terms are not introduced for non technical readers and this is intended to be a more technical view of the work I did.
 
@@ -224,4 +222,4 @@ The four flashpoints land exactly on the **recipe's step transitions**, not on a
 
 This is a nice example of the unexpected benefits of Competitive AI safety. A text-only probe we tried to make smaller had the surprising capability of detecting decision points in LLM outputs. The bag of words baseline doesn't have this capability as it can't score KL per token and so doesn't have a KL delta across tokens. My parameter golf loss function unintentionally unlocked an emergent capability by trying to beat a baseline. Across held out spans, 24.7% of the probe's strongest flashpoints overlapped with the tokens where the SAE's active concept sets changed. The random chance baseline is 13.2% and so the probe achieves a modest 1.87x improvement. While a rudimentary approach that detects operative words such as 'and' can also outperform a random baseline, a future version of the probe might still have uses in mapping a model's output space.
 
-Competitive AI Safety · [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) · [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) · [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
+This is Part 2 of a three-part series I wrote for my BlueDot Impact Project Sprint submission. Read [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) and [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html).

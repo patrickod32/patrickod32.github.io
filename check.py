@@ -25,10 +25,13 @@ print(len(urls),'pages and',len(posts),'feed entries validated')
 assert 'beacon.min.js' not in Path('analytics/index.html').read_text()
 assert {p['url'] for p in json.loads(Path('monitor.json').read_text())['pages']}==urls
 
-for slug in series.SLUGS:
+home=Path('index.html').read_text()
+positions=[home.index(f'href="{slug}.html"') for slug in series.SLUGS]
+assert positions==sorted(positions,reverse=True)
+for number,slug in enumerate(series.SLUGS,1):
     page=Path(slug+'.html').read_text()
-    menus=re.findall(r'<nav class="parts".*?</nav>',page)
-    assert len(menus)==2 and menus[0]==menus[1]
-    assert menus[0].count('aria-current="page"')==1
+    notes=re.findall(r'<p class="series-note">.*?</p>',page)
+    assert len(notes)==2 and notes[0]==notes[1]
+    assert f'This is Part {number} of a three-part series' in notes[0]
     for i,part in enumerate(series.SLUGS,1):
-        assert f'href="{part}.html"' in menus[0] and f'>Part {i}</a>' in menus[0]
+        assert (f'href="{part}.html"' in notes[0]) == (i!=number)

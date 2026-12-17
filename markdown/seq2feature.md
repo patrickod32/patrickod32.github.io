@@ -24,4 +24,4 @@ The teacher can activate many features on one span. High precision among five pr
 
 [Code, trained probe and experiments](https://github.com/patrickod32/seq2feature) · [Leaderboard](https://github.com/patrickod32/seq2feature/blob/HEAD/LEADERBOARD.md)
 
-[Technical walkthrough of seq2feature - BlueDot AI Safety project submission](https://patrickodonnell.ie/competitive-ai-safety-part-2.html)
+[seq2feature: Compressing an SAE into a 5.3 MB Probe](https://patrickodonnell.ie/competitive-ai-safety-part-2.html)

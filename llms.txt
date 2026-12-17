@@ -4,19 +4,19 @@
 
 ## Writing
 
-- [Theory of Change: Y Combinator for AI Safety](https://patrickodonnell.ie/y-combinator-for-ai-safety.html) — Could a startup accelerator model help AI safety funders find promising teams? I propose open applications, small seed grants and a shared review process. [Markdown](https://patrickodonnell.ie/markdown/y-combinator-for-ai-safety.md)
+- [Theory of Change: Y Combinator for AI Safety](https://patrickodonnell.ie/y-combinator-for-ai-safety.html) — AI safety funding is on track to outgrow existing grantmaking capacity. [Markdown](https://patrickodonnell.ie/markdown/y-combinator-for-ai-safety.md)
 
-- [Don’t Waste a Good Swarm Attack and the Colluder’s Dilemma](https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html) — Recruiting more agents can make collusion more effective and easier to detect. I propose testing whether copies of agents can report what they witnessed. [Markdown](https://patrickodonnell.ie/markdown/swarm-attacks-and-the-colluders-dilemma.md)
+- [Don’t Waste a Good Swarm Attack and the Colluder’s Dilemma](https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html) — Recent Swarm attacks have shown what can happen when agents go rogue. [Markdown](https://patrickodonnell.ie/markdown/swarm-attacks-and-the-colluders-dilemma.md)
 
-- [The End of the Digital Age Mirrors its Beginning](https://patrickodonnell.ie/the-end-of-the-digital-age.html) — Computing began with people designing logical circuits. What would it take to read the circuits that neural networks learn for themselves? [Markdown](https://patrickodonnell.ie/markdown/the-end-of-the-digital-age.md)
+- [The End of the Digital Age Mirrors its Beginning](https://patrickodonnell.ie/the-end-of-the-digital-age.html) — We started the Digital Age by learning to write logical circuits. If we can learn how to read them, the Digital Age will be complete. [Markdown](https://patrickodonnell.ie/markdown/the-end-of-the-digital-age.md)
 
-- [Competitive AI safety](https://patrickodonnell.ie/competitive-ai-safety.html) — How could a shared target help AI safety researchers build on each other’s work? I draw lessons from the Parameter Golf challenge. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety.md)
+- [Can Sharing a UI Turn Coding Agents into Collaborators?](https://patrickodonnell.ie/competitive-ai-safety-part-3.html) — We all use local coding agents but agents can do more than write code. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety-part-3.md)
 
-- [Technical walkthrough of seq2feature - BlueDot AI Safety project submission](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) — I trained a 5.3 MB text-only probe to predict Gemma 2 9B sparse autoencoder features. Here’s how I scored, compressed and tested it. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety-part-2.md)
+- [seq2feature: Compressing an SAE into a 5.3 MB Probe](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) — This section is a technical outline of the research and development process for my BlueDot project submission. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety-part-2.md)
 
-- [Local AI agents for safety research](https://patrickodonnell.ie/competitive-ai-safety-part-3.html) — I used Claude Code to write training code and analyse results. I explore a third role for local agents in monitoring other agents’ actions. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety-part-3.md)
+- [Competitive AI Safety](https://patrickodonnell.ie/competitive-ai-safety.html) — AI safety needs a loss function and Competitive AI safety can deliver it. [Markdown](https://patrickodonnell.ie/markdown/competitive-ai-safety.md)
 
-- [The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.](https://patrickodonnell.ie/measuring-impact-landed-writes.html) — How much does a neuron contribute after RMSNorm? Landed Writes tracks how normalization changes the scale of each contribution to the residual stream. [Markdown](https://patrickodonnell.ie/markdown/measuring-impact-landed-writes.md)
+- [The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.](https://patrickodonnell.ie/measuring-impact-landed-writes.html) — We do not know the algorithm that transformers follow to compute an answer. [Markdown](https://patrickodonnell.ie/markdown/measuring-impact-landed-writes.md)
 
 ## Research
 

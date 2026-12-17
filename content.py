@@ -1,10 +1,13 @@
-summaries = {
-'y-combinator-for-ai-safety': 'Could a startup accelerator model help AI safety funders find promising teams? I propose open applications, small seed grants and a shared review process.',
-'swarm-attacks-and-the-colluders-dilemma': 'Recruiting more agents can make collusion more effective and easier to detect. I propose testing whether copies of agents can report what they witnessed.',
-'competitive-ai-safety': 'How could competitions advance AI safety? I test this idea by training a 5.3 MB probe to predict sparse autoencoder features from text.',
-'measuring-impact-landed-writes': 'How much does a neuron contribute after RMSNorm? Landed Writes tracks how normalization changes the scale of each contribution to the residual stream.',
-'the-end-of-the-digital-age': 'Computing began with people designing logical circuits. What would it take to read the circuits that neural networks learn for themselves?'
+topics = {
+    'competitive-ai-safety': ['AI safety competitions', 'Parameter Golf', 'AI safety benchmarks'],
+    'competitive-ai-safety-part-2': ['seq2feature', 'Sparse autoencoders', 'Model distillation', 'Gemma 2'],
+    'competitive-ai-safety-part-3': ['Coding agents', 'Human–AI collaboration', 'Agent monitoring'],
+    'y-combinator-for-ai-safety': ['AI safety funding', 'Grantmaking', 'Y Combinator'],
+    'swarm-attacks-and-the-colluders-dilemma': ['Multi-agent systems', 'Collusion', 'AI control'],
+    'measuring-impact-landed-writes': ['Landed Writes', 'RMSNorm', 'Residual stream attribution'],
+    'the-end-of-the-digital-age': ['Digital circuits', 'History of computing', 'Mechanistic interpretability'],
 }
+
 projects = {
 'seq2feature': ('seq2feature', 'competitive-ai-safety', 'A 5.3 MB probe predicts which sparse autoencoder features fire in Gemma 2 9B, using only text as input.', '''## Can we predict internal features from text?
 

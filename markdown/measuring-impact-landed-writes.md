@@ -2,8 +2,6 @@
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/measuring-impact-landed-writes.html)
 
-How much does a neuron contribute after RMSNorm? Landed Writes tracks how normalization changes the scale of each contribution to the residual stream.
-
 2025-07-22 · [Original on LessWrong](https://www.lesswrong.com/posts/3KTgeXBfhvRKfL5kf/the-ai-safety-puzzle-everyone-avoids-how-to-measure-impact)
 
 \- Using Landed Writes

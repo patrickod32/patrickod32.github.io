@@ -2,8 +2,6 @@
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/y-combinator-for-ai-safety.html)
 
-Could a startup accelerator model help AI safety funders find promising teams? I propose open applications, small seed grants and a shared review process.
-
 2026-12-13 · [Original on LessWrong](https://www.lesswrong.com/posts/hHbLEyFr9d9wnF2rL/theory-of-change-y-combinator-for-ai-safety)
 
 ## How to rapidly scale AI Safety grantmaking

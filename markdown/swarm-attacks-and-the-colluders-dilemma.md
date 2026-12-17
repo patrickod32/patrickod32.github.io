@@ -2,8 +2,6 @@
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html)
 
-Recruiting more agents can make collusion more effective and easier to detect. I propose testing whether copies of agents can report what they witnessed.
-
 2026-11-11 · [Original on LessWrong](https://www.lesswrong.com/posts/oLHdtvYSrvDpWREo4/don-t-waste-a-good-swarm-attack-and-the-colluder-s-dilemma)
 
 tldr:

@@ -5,7 +5,7 @@ import subprocess,re,json
 import xml.etree.ElementTree as ET
 from cards import card
 import series
-from content import summaries, projects
+from content import topics, projects
 
 root=Path(__file__).resolve().parent
 base='https://patrickodonnell.ie/'
@@ -37,6 +37,8 @@ def render(slug,title,desc,content,kind='ProfilePage',published=None,source=None
                       isPartOf={'@type':'CreativeWorkSeries','name':'Competitive AI Safety','url':base+series.ROOT+'.html'})
     elif published:
         schema.update(datePublished=published.isoformat(),sameAs=source)
+    if slug in topics:
+        schema['keywords']=topics[slug]
     data=json.dumps(schema,ensure_ascii=False).replace('<',r'\u003c')
     heading=e(title+' · '+author)
     desc=e(desc)
@@ -69,7 +71,22 @@ def render(slug,title,desc,content,kind='ProfilePage',published=None,source=None
     (root/(slug+'.html')).write_text(page)
 (root/'markdown').mkdir(exist_ok=True)
 def plain(slug,title,desc,body):
-    (root/'markdown'/(slug+'.md')).write_text(f'# {title}\n\nBy [{author}]({base}) · [Web version]({base}{slug}.html)\n\n{desc}\n\n'+body.replace('](images/',']('+base+'images/'))
+    preface=desc+'\n\n' if desc else ''
+    (root/'markdown'/(slug+'.md')).write_text(f'# {title}\n\nBy [{author}]({base}) · [Web version]({base}{slug}.html)\n\n{preface}'+body.replace('](images/',']('+base+'images/'))
+
+def opening(body):
+    # Skip headings. The first essay opens with a short TLDR bullet.
+    for block in body.split('\n\n'):
+        if not block.strip() or block.startswith('#') or block.lower()=='tldr:' or re.search(r'\n[=-]+$',block):
+            continue
+        bullet=re.match(r'^[*+-]\s+',block)
+        line=block.splitlines()[0]
+        text=line[bullet.end():] if bullet else line
+        lead=text if len(text)<=160 else re.split(r'(?<=[.!?])\s+',text,1)[0]
+        if bullet and lead==text:
+            return lead,body.replace(line+'\n','',1)
+        return lead,body.replace(block,block.replace(lead,'',1).lstrip(),1).strip()
+    raise ValueError('Missing article opening')
 
 entries=[]
 for f in (root/'reports').glob('*.md'):
@@ -79,12 +96,11 @@ for f in (root/'reports').glob('*.md'):
     url=source.split('](')[1].split(')')[0]
     body=re.sub(r'(!\[.*?\]\()(https://[^)]+)\)',lambda m:m[1]+'images/'+m[2].split('/')[-1]+')' if (root/'images'/m[2].split('/')[-1]).exists() else m[0],body)
     if f.stem==series.ROOT:
-        series_title=title
         for slug,part_title,part in zip(series.SLUGS,series.TITLES,series.split_essay(body)):
             entries.append((d,slug,part_title,url,part))
     else:
         entries.append((d,f.stem,title,url,body))
-entries.sort(key=lambda item:item[0],reverse=True)
+entries.sort(key=lambda item:(item[0],series.SLUGS.index(item[1]) if item[1] in series.SLUGS else 0),reverse=True)
 titles={slug:title for _,slug,title,_,_ in entries}
 feed=ET.Element('rss',version='2.0')
 channel=ET.SubElement(feed,'channel')
@@ -99,35 +115,31 @@ def listing(slug,title,desc):
 rows=''
 for d,slug,title,url,body in entries:
     nav=mdnav=''
-    row_title=title
-    desc=summaries.get(slug,title)
+    desc,rest=opening(body)
     if slug in series.SLUGS:
         number=series.SLUGS.index(slug)+1
         nav=series.navigation(slug,series.TITLES)
-        mdnav=' · '.join(f'[Part {i}]({base}{name}.html)' for i,name in enumerate(series.SLUGS,1))
-        mdnav='Competitive AI Safety · '+mdnav
-        desc=series.DESCRIPTIONS[number-1]
-        row_title=series_title
+        mdnav=series.navigation(slug,series.TITLES,base)
+
 
 
     stamp=d.strftime('%d %b %Y')
     href=base+slug+'.html'
-    elements(ET.SubElement(channel,'item'),title=(f'Competitive AI Safety, Part {number} — {title}' if nav else title),link=href,guid=href,description=desc,pubDate=d.strftime('%a, %d %b %Y 00:00:00 GMT'))
+    elements(ET.SubElement(channel,'item'),title=(f'{title} (BlueDot Sprint {number}/3)' if nav else title),link=href,guid=href,description=desc,pubDate=d.strftime('%a, %d %b %Y 00:00:00 GMT'))
     index.append(listing(slug,title,desc))
     md_body=(mdnav+'\n\n'+body+'\n'+mdnav+'\n') if nav else body
-    plain(slug,title,desc,f'{d} · [Original on LessWrong]({url})\n\n'+md_body)
-    if slug not in series.SLUGS[1:]:
-        note='<small>Three-part series</small>' if nav else ''
-        rows+=f'<a class="row" href="{slug}.html"><time datetime="{d}">{stamp}</time><span>{e(row_title)}{note}</span><b>→</b></a>'
+    plain(slug,title,"",f'{d} · [Original on LessWrong]({url})\n\n'+md_body)
+    note=f'<small class="sprint">BlueDot Sprint · {number}/3</small>' if nav else ''
+    rows+=f'<a class="row" href="{slug}.html"><time datetime="{d}">{stamp}</time><span>{e(title)}{note}</span><b>→</b></a>'
     related=''.join(f' · <a href="{k}.html">{t} project</a>' for k,(t,parent,*_) in projects.items() if parent==slug or (parent==series.ROOT and nav))
-    prose=markdown(body)
+    prose=markdown(rest)
     if nav:
         prose=re.sub(r'(</?h)1\b',r'\g<1>2',prose)
     elif '<h1 ' in prose or '<h1>' in prose:
         prose=re.sub(r'(</?h)([1-5])\b',lambda m:m[1]+str(int(m[2])+1),prose)
-    render(slug,title,desc,f'''<article><a href="index.html#writing">← Writing</a>{nav}<h1>{e(title)}</h1>
+    render(slug,title,desc,f'''<article><a href="index.html#writing">← Writing</a><h1>{e(title)}</h1>
     <div class="by"><a rel="author" href="index.html#about">{author}</a> · <time datetime="{d}">{stamp}</time> · <a href="{url}">LessWrong ↗</a>{related}</div>
-    <p class="summary">{e(desc)}</p>{prose}{nav or '<hr>'}<div class="by"><a href="{url}">Discuss on LessWrong ↗</a> · <a href="markdown/{slug}.md">Markdown</a></div></article>''','BlogPosting',d,url)
+    {nav}<p class="summary">{e(desc)}</p>{prose}<hr>{nav}<div class="by"><a href="{url}">Discuss on LessWrong ↗</a> · <a href="markdown/{slug}.md">Markdown</a></div></article>''','BlogPosting',d,url)
 index.append('## Research')
 research=''
 for slug,(title,parent,desc,body) in projects.items():
@@ -140,15 +152,16 @@ for slug,(title,parent,desc,body) in projects.items():
     <p class="summary">{desc}</p>{markdown(body)}<hr><div class="label">Related article</div><a href="{parent}.html">{e(titles[parent])} →</a></article>''','TechArticle')
     research+=f'<a class="row" href="{slug}.html"><time>Project</time><span>{title}<small>{desc}</small></span><b>→</b></a>'
 render('index','AI safety research',bio,f'''
-<div class="hero"><div class="intro"><div class="label">AI safety research</div>
+<div class="hero"><div class="intro">
 <h1>Patrick O’Donnell</h1>
-<p>I’m an independent researcher working on mechanistic interpretability, AI control and alignment. I lead an AI team in finance and previously worked as a physicist.</p>
-<div class="links"><a href="https://github.com/patrickod32">GitHub ↗</a><a href="https://www.lesswrong.com/users/patrick0d">LessWrong ↗</a><a rel="me" href="https://x.com/patrick0d">X ↗</a><a href="feed.xml">RSS</a></div></div>
+<a class="handle" rel="me" href="https://x.com/patrick0d" aria-label="@patrick0d on X">@patrick0d ↗</a>
+<p>Independent AI safety researcher working on mechanistic interpretability, AI control and alignment. Former physicist, now leading an AI team in finance.</p>
+<div class="links"><a href="https://github.com/patrickod32">GitHub ↗</a><a href="https://www.lesswrong.com/users/patrick0d">LessWrong ↗</a><a href="feed.xml">RSS</a></div></div>
 <figure title="Logistic map · Click to pause or resume"><button id="play" aria-label="Pause animation"><canvas aria-label="Logistic map showing period doubling into chaos"></canvas></button></figure></div>
 <section id="writing"><h2>Writing</h2>{rows}</section>
 <section id="research"><h2>Research</h2>
 {research}</section>
-<section id="about"><h2>About</h2><p>I study how language models learn. I read pretraining reports looking for techniques I can adapt to understand and monitor model behaviour.</p><p>My background spans quantitative development, full-stack engineering and AI architecture in finance. As a physicist, I worked on nanotechnology and lithography.</p></section>''')
+<section id="about"><h2>About</h2><p>I study how language models learn. I read pretraining reports looking for techniques I can adapt to understand and monitor model behaviour.</p><p>My background spans quantitative development, full-stack engineering and AI architecture in finance. My physics research focused on nanotechnology and lithography.</p></section>''')
 ET.ElementTree(feed).write(root/'feed.xml',encoding='utf-8',xml_declaration=True)
 sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for url in sorted(urls):

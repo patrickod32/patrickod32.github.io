@@ -1,12 +1,10 @@
-# Local AI agents for safety research
+# Can Sharing a UI Turn Coding Agents into Collaborators?
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
 
-I used Claude Code to write training code and analyse results. I explore a third role for local agents in monitoring other agents’ actions.
-
 2026-07-16 · [Original on LessWrong](https://www.lesswrong.com/posts/PagGF8roBJmjLunsX/competitive-ai-safety-is-the-loss-function-to-make-sure-ai)
 
-Competitive AI Safety · [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) · [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) · [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
+This is Part 3 of a three-part series I wrote for my BlueDot Impact Project Sprint submission. Read [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) and [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html).
 
 The three roles of Claude in this project - coder, lab partner and sentry
 -------------------------------------------------------------------------
@@ -64,4 +62,4 @@ Thanks to BlueDot and my mentor Abdel for facilitating the AI safety project cou
 
 And a special thanks to Nina for reviewing my several drafts and making sure I didn't stray too far from the reader's journey.
 
-Competitive AI Safety · [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) · [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) · [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
+This is Part 3 of a three-part series I wrote for my BlueDot Impact Project Sprint submission. Read [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) and [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html).

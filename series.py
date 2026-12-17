@@ -13,23 +13,23 @@ def split_essay(body):
     return [(intro if i == 0 else '') + body[m.end():stop].strip()+'\n'
             for i,(m,stop) in enumerate(zip(sections,stops))]
 
-def navigation(current, titles):
+def navigation(current, titles, base=None):
+    number = SLUGS.index(current) + 1
     links = []
     for i,(slug,title) in enumerate(zip(SLUGS,titles),1):
-        active = ' aria-current="page"' if current == slug else ''
-        links.append(f'<a href="{slug}.html" title="{escape(title)}"{active}>Part {i}</a>')
-    return ('<nav class="parts" aria-label="Competitive AI Safety parts">'
-            '<span class="series-name">Competitive AI Safety</span>' + ''.join(links) + '</nav>')
+        if slug == current:
+            continue
+        if base:
+            links.append(f'[Part {i}]({base}{slug}.html)')
+        else:
+            links.append(f'<a href="{slug}.html" title="{escape(title)}">Part {i}</a>')
+    note = (f'This is Part {number} of a three-part series I wrote for my BlueDot Impact Project Sprint submission. '
+            f'Read {links[0]} and {links[1]}.')
+    return note if base else f'<p class="series-note">{note}</p>'
 
-TITLES = ('Competitive AI safety',
-          'Technical walkthrough of seq2feature - BlueDot AI Safety project submission',
-          'Local AI agents for safety research')
-DESCRIPTIONS = (
-    'How could a shared target help AI safety researchers build on each other’s work? I draw lessons from the Parameter Golf challenge.',
-    'I trained a 5.3 MB text-only probe to predict Gemma 2 9B sparse autoencoder features. Here’s how I scored, compressed and tested it.',
-    'I used Claude Code to write training code and analyse results. I explore a third role for local agents in monitoring other agents’ actions.',
-)
-
+TITLES = ('Competitive AI Safety',
+          'seq2feature: Compressing an SAE into a 5.3 MB Probe',
+          'Can Sharing a UI Turn Coding Agents into Collaborators?')
 # Public fragment links from the original single-page article.
 LEGACY = {
     'section-2-technical-walkthrough-of-seq2feature---bluedot-ai-safety-project-submission': 1,

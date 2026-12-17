@@ -2,8 +2,6 @@
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/the-end-of-the-digital-age.html)
 
-Computing began with people designing logical circuits. What would it take to read the circuits that neural networks learn for themselves?
-
 2026-08-19 · [Original on LessWrong](https://www.lesswrong.com/posts/eKCywapzwhBxNo7KH/patrick0d-s-shortform/comment/JLSrt9jEgbKQvPjjz)
 
 We started the Digital Age by learning to write logical circuits. If we can learn how to read them, the Digital Age will be complete.

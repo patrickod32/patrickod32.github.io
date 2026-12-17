@@ -5,49 +5,49 @@
       "title": "Theory of Change: Y Combinator for AI Safety",
       "url": "https://patrickodonnell.ie/y-combinator-for-ai-safety.html",
       "check": "https://patrickodonnell.ie/y-combinator-for-ai-safety.html?monitor=dot",
-      "sha256": "5c980d7b88da848ee2d8d6527a5e5e1aee4fa1ea77000ad27a62ce05c3039cad"
+      "sha256": "8e12fda25ee9177045fec9da8114c85a1be20f250cda1671d02baa05f2da6e51"
     },
     {
       "title": "Don’t Waste a Good Swarm Attack and the Colluder’s Dilemma",
       "url": "https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html",
       "check": "https://patrickodonnell.ie/swarm-attacks-and-the-colluders-dilemma.html?monitor=dot",
-      "sha256": "772d74aa717dd6e562f4b6a1396b503c2eb74c4eccc9f7f9b77e5a97a45bca46"
+      "sha256": "0a6bc4c5967e8044832a957a87b90080a39116103f6c626b0f5a22288a0eb95f"
     },
     {
       "title": "The End of the Digital Age Mirrors its Beginning",
       "url": "https://patrickodonnell.ie/the-end-of-the-digital-age.html",
       "check": "https://patrickodonnell.ie/the-end-of-the-digital-age.html?monitor=dot",
-      "sha256": "8431cb5be9787612b2e1078ef84f78cbcf59eae6cdd197c7a5d3a20fa543c4b3"
+      "sha256": "b07811a4015666f7dbafebe44a9e372824436035d1b948de01c26c220babaaa2"
     },
     {
-      "title": "Competitive AI safety",
-      "url": "https://patrickodonnell.ie/competitive-ai-safety.html",
-      "check": "https://patrickodonnell.ie/competitive-ai-safety.html?monitor=dot",
-      "sha256": "5c7cb04277859a32eb8c950e62ae5fa7b6dc1a753ff6df07f670f577b295c9c6"
-    },
-    {
-      "title": "Technical walkthrough of seq2feature - BlueDot AI Safety project submission",
-      "url": "https://patrickodonnell.ie/competitive-ai-safety-part-2.html",
-      "check": "https://patrickodonnell.ie/competitive-ai-safety-part-2.html?monitor=dot",
-      "sha256": "1d321dd4f17cc1b860ef65da72475b3adcbeeff78d4f3285e24f94c4fd3c138f"
-    },
-    {
-      "title": "Local AI agents for safety research",
+      "title": "Can Sharing a UI Turn Coding Agents into Collaborators?",
       "url": "https://patrickodonnell.ie/competitive-ai-safety-part-3.html",
       "check": "https://patrickodonnell.ie/competitive-ai-safety-part-3.html?monitor=dot",
-      "sha256": "d5fd42b802a884e9e803496c10530433e1f88bad9263e380a4d7c1e77eff974c"
+      "sha256": "bb847f52fa0947310335e6fc8824ef7dbb2a62da9adfb9117aecdfd3a7123212"
+    },
+    {
+      "title": "seq2feature: Compressing an SAE into a 5.3 MB Probe",
+      "url": "https://patrickodonnell.ie/competitive-ai-safety-part-2.html",
+      "check": "https://patrickodonnell.ie/competitive-ai-safety-part-2.html?monitor=dot",
+      "sha256": "b59f88e856f12198f7df796500b3946c1527a7708923832348832834250c1ed1"
+    },
+    {
+      "title": "Competitive AI Safety",
+      "url": "https://patrickodonnell.ie/competitive-ai-safety.html",
+      "check": "https://patrickodonnell.ie/competitive-ai-safety.html?monitor=dot",
+      "sha256": "69a9dfaa2907c0c7e36b095c443cde772f30043893529a31ae82c5bcd027843e"
     },
     {
       "title": "The AI Safety Puzzle Everyone Avoids: How To Measure Impact, Not Intent.",
       "url": "https://patrickodonnell.ie/measuring-impact-landed-writes.html",
       "check": "https://patrickodonnell.ie/measuring-impact-landed-writes.html?monitor=dot",
-      "sha256": "a39d1deb66878e8a058743262970dfd28202cd8fa05c1dc634bc0b022df70996"
+      "sha256": "66f3e3dce53136224e6f2f5b80bd08fcd5f868786231d8d7d008dfda5fb8f615"
     },
     {
       "title": "seq2feature",
       "url": "https://patrickodonnell.ie/seq2feature.html",
       "check": "https://patrickodonnell.ie/seq2feature.html?monitor=dot",
-      "sha256": "612a88e4f691ff121374dd1cbf36b5bfe512da72e3350f123a9c8bc6c69aca91"
+      "sha256": "2d54eec679bdc1e5f927de6d58f448caf6c0c0afe39abcece8a78471fd547b81"
     },
     {
       "title": "Landed Writes",
@@ -59,7 +59,7 @@
       "title": "AI safety research",
       "url": "https://patrickodonnell.ie/",
       "check": "https://patrickodonnell.ie/?monitor=dot",
-      "sha256": "be7fe2acade358064883c14b9b8ff8c62c7e0b7b31149f572b0369840531d9fe"
+      "sha256": "c28fa2e305c9f1c11cdaea4237ebc35529f5c4f5b265a16281267607573d1f53"
     }
   ]
 }

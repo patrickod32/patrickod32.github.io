@@ -1,12 +1,10 @@
-# Competitive AI safety
+# Competitive AI Safety
 
 By [Patrick O’Donnell](https://patrickodonnell.ie/) · [Web version](https://patrickodonnell.ie/competitive-ai-safety.html)
 
-How could a shared target help AI safety researchers build on each other’s work? I draw lessons from the Parameter Golf challenge.
-
 2026-07-16 · [Original on LessWrong](https://www.lesswrong.com/posts/PagGF8roBJmjLunsX/competitive-ai-safety-is-the-loss-function-to-make-sure-ai)
 
-Competitive AI Safety · [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) · [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) · [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
+This is Part 1 of a three-part series I wrote for my BlueDot Impact Project Sprint submission. Read [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) and [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html).
 
 TLDR:
 
@@ -90,4 +88,4 @@ The replication of an SAE looks related to Goodharting due to their debated posi
 
 I didn't have anyone to compete with in this first project. However, I could still battle file sizes and training loss...
 
-Competitive AI Safety · [Part 1](https://patrickodonnell.ie/competitive-ai-safety.html) · [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) · [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html)
+This is Part 1 of a three-part series I wrote for my BlueDot Impact Project Sprint submission. Read [Part 2](https://patrickodonnell.ie/competitive-ai-safety-part-2.html) and [Part 3](https://patrickodonnell.ie/competitive-ai-safety-part-3.html).
